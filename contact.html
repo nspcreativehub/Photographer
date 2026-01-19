@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Book your photography session with NSP Studios. Get in touch for weddings, portraits, commercial work, and more.">
+    <title>Contact | NSP Studios</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container">
+            <a href="index.html" class="nav-logo">NSP<span>.</span>STUDIOS</a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="contact.html" class="nav-link active">Contact</a></li>
+            </ul>
+            <button class="nav-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header" style="height: 50vh; min-height: 350px;">
+        <div class="hero-bg">
+            <img src="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1920&q=80" alt="Contact us"
+                style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div class="hero-content">
+            <h1>Let's <span class="text-accent">Connect</span></h1>
+            <p>Ready to create something beautiful together? We'd love to hear from you.</p>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="section">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Form -->
+                <div>
+                    <h3 style="margin-bottom: var(--space-md);">Book Your <span class="text-accent">Session</span></h3>
+                    <p style="margin-bottom: var(--space-lg);">Tell us about your vision and we'll get back to you
+                        within 24 hours to discuss how we can bring it to life.</p>
+
+                    <form id="booking-form">
+                        <div class="form-group">
+                            <label for="name">Your Name *</label>
+                            <input type="text" id="name" name="name" class="form-control"
+                                placeholder="John & Jane Smith" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" class="form-control"
+                                placeholder="hello@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" class="form-control"
+                                placeholder="+1 (555) 000-0000">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="event-type">Event Type *</label>
+                            <select id="event-type" name="event-type" class="form-control" required>
+                                <option value="" disabled selected>Select your event type</option>
+                                <option value="wedding">Wedding Photography</option>
+                                <option value="portrait">Portrait Session</option>
+                                <option value="commercial">Commercial Work</option>
+                                <option value="studio">Studio Session</option>
+                                <option value="event">Event Coverage</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="date">Preferred Date</label>
+                            <input type="date" id="date" name="date" class="form-control">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" name="location" class="form-control"
+                                placeholder="City, Venue, or 'Studio Session'">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Tell Us About Your Vision *</label>
+                            <textarea id="message" name="message" class="form-control"
+                                placeholder="Share the details of your event, your style preferences, and any specific requests you have in mind..."
+                                required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="referral">How Did You Hear About Us?</label>
+                            <select id="referral" name="referral" class="form-control">
+                                <option value="" disabled selected>Select an option</option>
+                                <option value="instagram">Instagram</option>
+                                <option value="google">Google Search</option>
+                                <option value="referral">Friend/Family Referral</option>
+                                <option value="wedding-wire">Wedding Wire</option>
+                                <option value="the-knot">The Knot</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary"
+                            style="width: 100%; margin-top: var(--space-sm);">Send Message</button>
+                    </form>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <div class="contact-info-card" style="margin-bottom: var(--space-lg);">
+                        <h4 style="margin-bottom: var(--space-lg); font-family: var(--font-heading);">Get in <span
+                                class="text-accent">Touch</span></h4>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div>
+                                <h4>Studio Location</h4>
+                                <p>123 Creative Avenue, Suite 405<br>Hyderabad, Telangana 500001</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">📧</div>
+                            <div>
+                                <h4>Email Us</h4>
+                                <p>hello@nspstudios.com<br>bookings@nspstudios.com</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">📱</div>
+                            <div>
+                                <h4>Call or Text</h4>
+                                <p>+91 98765 43210</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">💬</div>
+                            <div>
+                                <h4>WhatsApp</h4>
+                                <p>+91 98765 43210<br>Quick responses guaranteed</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Links Card -->
+                    <div class="contact-info-card">
+                        <h4 style="margin-bottom: var(--space-md); font-family: var(--font-heading);">Follow Our <span
+                                class="text-accent">Journey</span></h4>
+                        <p style="font-size: var(--text-sm); margin-bottom: var(--space-md);">Stay connected and see our
+                            latest work on social media.</p>
+                        <div class="social-links" style="margin-top: 0;">
+                            <a href="#" class="social-link" aria-label="Instagram">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="X (Twitter)">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
+                                    <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Facebook">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map Placeholder -->
+            <div class="map-placeholder" style="margin-top: var(--space-2xl); border-radius: 12px; overflow: hidden;">
+                <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=1200&q=80" alt="New York City Map"
+                    style="width: 100%; height: 300px; object-fit: cover;">
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" style="background: var(--color-bg-secondary);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Frequently Asked <span class="text-accent">Questions</span></h2>
+                <p>Got questions? We've got answers. Here are some common queries we receive.</p>
+            </div>
+            <div class="gallery-grid" style="grid-template-columns: repeat(2, 1fr); gap: var(--space-lg);">
+                <div class="card" style="padding: var(--space-lg);">
+                    <h4 style="margin-bottom: var(--space-sm);">How far in advance should I book?</h4>
+                    <p style="font-size: var(--text-sm);">For weddings, we recommend booking 6-12 months in advance as
+                        dates fill up quickly. For portrait and commercial work, 2-4 weeks notice is usually sufficient.
+                    </p>
+                </div>
+                <div class="card" style="padding: var(--space-lg);">
+                    <h4 style="margin-bottom: var(--space-sm);">What is your pricing structure?</h4>
+                    <p style="font-size: var(--text-sm);">We offer customized packages based on your specific needs.
+                        Contact us with details about your event for a personalized quote. Investment typically starts
+                        at $2,500 for weddings.</p>
+                </div>
+                <div class="card" style="padding: var(--space-lg);">
+                    <h4 style="margin-bottom: var(--space-sm);">How long until we receive our photos?</h4>
+                    <p style="font-size: var(--text-sm);">Portrait sessions are typically delivered within 2 weeks.
+                        Wedding galleries are delivered within 6-8 weeks. Rush delivery is available upon request.</p>
+                </div>
+                <div class="card" style="padding: var(--space-lg);">
+                    <h4 style="margin-bottom: var(--space-sm);">Do you travel for destination events?</h4>
+                    <p style="font-size: var(--text-sm);">Absolutely! We love destination weddings and events. Travel
+                        fees vary by location but we're happy to discuss your specific destination needs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="nav-logo">NSP<span>.</span>STUDIOS</a>
+                    <p>Creating timeless photographs that capture the essence of your most precious moments. Based in
+                        New York, available worldwide.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="X (Twitter)">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
+                                <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="services.html">Wedding Photography</a></li>
+                        <li><a href="services.html">Portrait Sessions</a></li>
+                        <li><a href="services.html">Commercial Work</a></li>
+                        <li><a href="services.html">Studio Sessions</a></li>
+                        <li><a href="services.html">Event Coverage</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-links">
+                        <li>123 Creative Avenue, HYD</li>
+                        <li>hello@nspstudios.com</li>
+                        <li>+91 98765 43210</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 NSP Studios. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#" class="nav-link">Privacy Policy</a>
+                    <a href="#" class="nav-link">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/919999999999?text=Hi%20NSP%20Studios!%20I'm%20interested%20in%20booking%20a%20photography%20session.%20Could%20you%20please%20share%20more%20details%20about%20your%20packages%3F"
+        target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+        <span class="whatsapp-tooltip">Chat with us!</span>
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg>
+    </a>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
