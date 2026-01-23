@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Panel | Stories By Vamshi</title>
+    <link rel="stylesheet" href="index.css">
+    <style>
+        /* Admin Panel Specific Styles */
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 120px 2rem 4rem;
+        }
+
+        .admin-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .admin-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn-logout {
+            position: absolute;
+            right: 0;
+            top: 0;
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: 1px solid #ef4444;
+            color: #ef4444;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            background: #ef4444;
+            color: white;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 900px) {
+            .admin-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .admin-card {
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border-light);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+        }
+
+        .admin-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-accent);
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .form-group input[type="text"],
+        .form-group select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            color: var(--color-text-primary);
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--color-accent);
+        }
+
+        .form-group select option {
+            background: var(--color-bg-secondary);
+            color: var(--color-text-primary);
+        }
+
+        /* File Upload */
+        .file-upload-wrapper {
+            position: relative;
+            border: 2px dashed var(--color-border);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .file-upload-wrapper:hover,
+        .file-upload-wrapper.dragover {
+            border-color: var(--color-accent);
+            background: rgba(201, 169, 98, 0.05);
+        }
+
+        .file-upload-wrapper input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-upload-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--color-accent);
+        }
+
+        .file-upload-text {
+            color: var(--color-text-secondary);
+        }
+
+        .file-upload-text span {
+            color: var(--color-accent);
+            font-weight: 500;
+        }
+
+        /* Preview */
+        .preview-container {
+            margin-top: 1.5rem;
+            display: none;
+        }
+
+        .preview-container.active {
+            display: block;
+        }
+
+        .preview-media {
+            width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+            border-radius: var(--radius-md);
+            background: var(--color-bg-secondary);
+        }
+
+        .preview-info {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--color-bg-secondary);
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+        }
+
+        /* Submit Button */
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: var(--color-accent);
+            color: var(--color-bg-primary);
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            background: var(--color-accent-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Items List */
+        .items-list {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .items-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .items-list::-webkit-scrollbar-track {
+            background: var(--color-bg-secondary);
+        }
+
+        .items-list::-webkit-scrollbar-thumb {
+            background: var(--color-accent);
+            border-radius: 3px;
+        }
+
+        .portfolio-item-card {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--color-bg-secondary);
+            border-radius: var(--radius-md);
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+
+        .portfolio-item-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .portfolio-item-thumb {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--radius-sm);
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .portfolio-item-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .portfolio-item-details h4 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .portfolio-item-details .category-badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            background: var(--color-accent);
+            color: var(--color-bg-primary);
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            border-radius: var(--radius-sm);
+        }
+
+        .portfolio-item-details .type-badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            background: var(--color-bg-tertiary);
+            color: var(--color-text-secondary);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            border-radius: var(--radius-sm);
+            margin-left: 0.5rem;
+        }
+
+        .btn-delete {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: 1px solid #ef4444;
+            color: #ef4444;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-delete:hover {
+            background: #ef4444;
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--color-text-muted);
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            padding: 1rem 1.5rem;
+            background: var(--color-accent);
+            color: var(--color-bg-primary);
+            border-radius: var(--radius-md);
+            font-weight: 500;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 9999;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.error {
+            background: #ef4444;
+            color: white;
+        }
+
+        /* Back Link */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 2rem;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: var(--color-accent);
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding: 1rem 1.5rem;
+            background: var(--color-bg-secondary);
+            border-radius: var(--radius-md);
+        }
+
+        .stat-item-admin {
+            text-align: center;
+        }
+
+        .stat-item-admin .number {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--color-accent);
+        }
+
+        .stat-item-admin .label {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 0.25rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="film-grain"></div>
+
+    <!-- Navigation -->
+    <nav class="nav scrolled">
+        <div class="container">
+            <a href="index.html" class="nav-logo">Stories By Vamshi</a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <button class="nav-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <a href="portfolio.html" class="back-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+            Back to Portfolio
+        </a>
+
+        <div class="admin-header">
+            <button class="btn-logout" onclick="logout()">Logout</button>
+            <h1>Portfolio <span class="text-accent">Admin</span></h1>
+            <p>Add and manage photos &amp; videos for your portfolio</p>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-item-admin">
+                <div class="number" id="totalItems">0</div>
+                <div class="label">Total Items</div>
+            </div>
+            <div class="stat-item-admin">
+                <div class="number" id="totalPhotos">0</div>
+                <div class="label">Photos</div>
+            </div>
+            <div class="stat-item-admin">
+                <div class="number" id="totalVideos">0</div>
+                <div class="label">Videos</div>
+            </div>
+        </div>
+
+        <div class="admin-grid">
+            <!-- Upload Form -->
+            <div class="admin-card">
+                <h2>Add New Media</h2>
+                <form id="uploadForm">
+                    <div class="form-group">
+                        <label>Media File</label>
+                        <div class="file-upload-wrapper" id="dropZone">
+                            <input type="file" id="mediaFile" accept="image/*,video/*" required>
+                            <div class="file-upload-icon">📷</div>
+                            <p class="file-upload-text">
+                                Drag &amp; drop or <span>click to browse</span>
+                            </p>
+                            <p style="font-size: 0.75rem; color: var(--color-text-muted); margin-top: 0.5rem;">
+                                Supports: JPG, PNG, WEBP, MP4, MOV (Max 5MB)
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="preview-container" id="previewContainer">
+                        <img id="previewImage" class="preview-media" style="display: none;">
+                        <video id="previewVideo" class="preview-media" controls style="display: none;"></video>
+                        <div class="preview-info" id="previewInfo"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mediaTitle">Title</label>
+                        <input type="text" id="mediaTitle" placeholder="Enter a title for this media" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mediaCategory">Category</label>
+                        <select id="mediaCategory" required>
+                            <option value="">Select a category</option>
+                            <option value="weddings">Weddings</option>
+                            <option value="prewedding">Pre-Wedding</option>
+                            <option value="haldi">Haldi</option>
+                            <option value="baby">Baby</option>
+                            <option value="maternity">Maternity</option>
+                            <option value="others">Others</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mediaPosition">Position in Gallery</label>
+                        <select id="mediaPosition">
+                            <option value="first">First (Top of gallery)</option>
+                            <option value="last">Last (Bottom of gallery)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="submitBtn" disabled>
+                        Add to Portfolio
+                    </button>
+                </form>
+            </div>
+
+            <!-- Items List -->
+            <div class="admin-card">
+                <h2>Portfolio Items</h2>
+                <div class="items-list" id="itemsList">
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="3" width="18" height="18" rx="2" />
+                            <circle cx="8.5" cy="8.5" r="1.5" />
+                            <path d="M21 15l-5-5L5 21" />
+                        </svg>
+                        <p>No items added yet</p>
+                        <p style="font-size: 0.75rem; margin-top: 0.5rem;">Upload your first photo or video</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ========================================
+        // AUTHENTICATION CHECK - Must be logged in
+        // ========================================
+        const SESSION_KEY = 'admin_session';
+
+        function checkAuth() {
+            const session = localStorage.getItem(SESSION_KEY);
+            if (!session) {
+                window.location.href = 'login.html';
+                return false;
+            }
+            try {
+                const data = JSON.parse(session);
+                if (data.expiry <= Date.now()) {
+                    localStorage.removeItem(SESSION_KEY);
+                    window.location.href = 'login.html';
+                    return false;
+                }
+                return true;
+            } catch {
+                localStorage.removeItem(SESSION_KEY);
+                window.location.href = 'login.html';
+                return false;
+            }
+        }
+
+        // Check authentication immediately
+        if (!checkAuth()) {
+            throw new Error('Not authenticated');
+        }
+
+        function logout() {
+            localStorage.removeItem(SESSION_KEY);
+            window.location.href = 'login.html';
+        }
+        // ========================================
+
+        // Portfolio Admin JavaScript
+        const STORAGE_KEY = 'portfolio_items';
+
+        // DOM Elements
+        const uploadForm = document.getElementById('uploadForm');
+        const mediaFile = document.getElementById('mediaFile');
+        const mediaTitle = document.getElementById('mediaTitle');
+        const mediaCategory = document.getElementById('mediaCategory');
+        const submitBtn = document.getElementById('submitBtn');
+        const dropZone = document.getElementById('dropZone');
+        const previewContainer = document.getElementById('previewContainer');
+        const previewImage = document.getElementById('previewImage');
+        const previewVideo = document.getElementById('previewVideo');
+        const previewInfo = document.getElementById('previewInfo');
+        const itemsList = document.getElementById('itemsList');
+        const toast = document.getElementById('toast');
+
+        let currentFile = null;
+        let currentFileData = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadItems();
+            updateStats();
+        });
+
+        // File Upload Handling
+        mediaFile.addEventListener('change', handleFileSelect);
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('dragover');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            if (e.dataTransfer.files.length) {
+                mediaFile.files = e.dataTransfer.files;
+                handleFileSelect({ target: mediaFile });
+            }
+        });
+
+        function handleFileSelect(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            // Validate file size (5MB max)
+            if (file.size > 5 * 1024 * 1024) {
+                showToast('File too large. Max size is 5MB.', 'error');
+                return;
+            }
+
+            currentFile = file;
+
+            // Read file as base64
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                currentFileData = event.target.result;
+
+                // Show preview
+                previewContainer.classList.add('active');
+
+                if (file.type.startsWith('image/')) {
+                    previewImage.src = currentFileData;
+                    previewImage.style.display = 'block';
+                    previewVideo.style.display = 'none';
+                } else if (file.type.startsWith('video/')) {
+                    previewVideo.src = currentFileData;
+                    previewVideo.style.display = 'block';
+                    previewImage.style.display = 'none';
+                }
+
+                previewInfo.innerHTML = `
+                    <strong>File:</strong> ${file.name}<br>
+                    <strong>Type:</strong> ${file.type}<br>
+                    <strong>Size:</strong> ${formatFileSize(file.size)}
+                `;
+
+                validateForm();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+
+        // Form Validation
+        mediaTitle.addEventListener('input', validateForm);
+        mediaCategory.addEventListener('change', validateForm);
+
+        function validateForm() {
+            const isValid = currentFileData && mediaTitle.value.trim() && mediaCategory.value;
+            submitBtn.disabled = !isValid;
+        }
+
+        // Form Submit
+        uploadForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const item = {
+                id: Date.now(),
+                title: mediaTitle.value.trim(),
+                category: mediaCategory.value,
+                type: currentFile.type.startsWith('video/') ? 'video' : 'image',
+                data: currentFileData,
+                dateAdded: new Date().toISOString()
+            };
+
+            // Save to localStorage based on position selection
+            const items = getItems();
+            const position = document.getElementById('mediaPosition').value;
+            if (position === 'first') {
+                items.push(item); // Add to end of array (will appear first in gallery)
+            } else {
+                items.unshift(item); // Add to beginning of array (will appear last in gallery)
+            }
+            saveItems(items);
+
+            // Reset form
+            uploadForm.reset();
+            currentFile = null;
+            currentFileData = null;
+            previewContainer.classList.remove('active');
+            previewImage.style.display = 'none';
+            previewVideo.style.display = 'none';
+            submitBtn.disabled = true;
+
+            // Reload list
+            loadItems();
+            updateStats();
+
+            showToast('Media added to portfolio!');
+        });
+
+        // Load Items
+        function loadItems() {
+            const items = getItems();
+
+            if (items.length === 0) {
+                itemsList.innerHTML = `
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                            <path d="M21 15l-5-5L5 21"/>
+                        </svg>
+                        <p>No items added yet</p>
+                        <p style="font-size: 0.75rem; margin-top: 0.5rem;">Upload your first photo or video</p>
+                    </div>
+                `;
+                return;
+            }
+
+            itemsList.innerHTML = items.map(item => `
+                <div class="portfolio-item-card" data-id="${item.id}">
+                    ${item.type === 'video'
+                    ? `<video class="portfolio-item-thumb" src="${item.data}" muted></video>`
+                    : `<img class="portfolio-item-thumb" src="${item.data}" alt="${item.title}">`
+                }
+                    <div class="portfolio-item-details">
+                        <h4>${item.title}</h4>
+                        <span class="category-badge">${getCategoryLabel(item.category)}</span>
+                        <span class="type-badge">${item.type}</span>
+                    </div>
+                    <button class="btn-delete" onclick="deleteItem(${item.id})">Delete</button>
+                </div>
+            `).join('');
+        }
+
+        function getCategoryLabel(category) {
+            const labels = {
+                'weddings': 'Wedding',
+                'prewedding': 'Pre-Wedding',
+                'haldi': 'Haldi',
+                'baby': 'Baby',
+                'maternity': 'Maternity',
+                'others': 'Others'
+            };
+            return labels[category] || category;
+        }
+
+        // Delete Item
+        function deleteItem(id) {
+            if (!confirm('Are you sure you want to delete this item?')) return;
+
+            const numId = Number(id);
+            const items = getItems().filter(item => Number(item.id) !== numId);
+            saveItems(items);
+            loadItems();
+            updateStats();
+            showToast('Item deleted');
+        }
+
+        // Update Stats
+        function updateStats() {
+            const items = getItems();
+            const photos = items.filter(i => i.type === 'image').length;
+            const videos = items.filter(i => i.type === 'video').length;
+
+            document.getElementById('totalItems').textContent = items.length;
+            document.getElementById('totalPhotos').textContent = photos;
+            document.getElementById('totalVideos').textContent = videos;
+        }
+
+        // LocalStorage helpers
+        function getItems() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveItems(items) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+            } catch (e) {
+                showToast('Storage full! Delete some items.', 'error');
+            }
+        }
+
+        // Toast
+        function showToast(message, type = 'success') {
+            toast.textContent = message;
+            toast.className = 'toast show' + (type === 'error' ? ' error' : '');
+            setTimeout(() => {
+                toast.className = 'toast';
+            }, 3000);
+        }
+
+        // Mobile Navigation
+        const navToggle = document.querySelector('.nav-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        if (navToggle) {
+            navToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+        }
+    </script>
+</body>
+
+</html>

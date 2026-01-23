@@ -1132,6 +1132,14 @@ textarea.form-control {
     object-fit: cover;
 }
 
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+    text-align: center;
+}
+
 /* ================================================
    RESPONSIVE STYLES
    ================================================ */
@@ -1236,6 +1244,8 @@ textarea.form-control {
     .gallery-grid {
         grid-template-columns: 1fr;
     }
+
+
 
     .featured-grid {
         grid-template-columns: 1fr;
@@ -2059,7 +2069,7 @@ textarea.form-control {
 
 .item-4 {
     grid-column: 11 / span 2;
-    grid-row: 3 / span 3;
+    grid-row: 2 / span 3;
     animation-delay: 0.4s;
 }
 
@@ -2188,5 +2198,50 @@ textarea.form-control {
     .page-header .hero-content {
         margin: 0 auto;
         text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+
+    /* Reduce padding container */
+    .container {
+        padding: 0 var(--space-sm);
+    }
+
+    /* Simplify Mosaic Grid for Mobile */
+    .mosaic-grid {
+        display: none;
+        /* Hide complex grid on very small screens for better performance/look */
+    }
+
+    .mosaic-base-portrait {
+        width: 100%;
+        opacity: 0.6;
+        mask-image: none;
+        -webkit-mask-image: none;
+    }
+
+    .mosaic-base-portrait img {
+        object-position: center;
+    }
+
+    /* Typography Adjustments */
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .section-header h2 {
+        font-size: 2rem;
+    }
+
+    /* Ensure form inputs are easy to tap */
+    .form-control {
+        font-size: 16px;
+        /* Prevents iOS zoom */
+        padding: 12px;
     }
 }
